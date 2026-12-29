@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakib Bhai in Italy - Live Tracker | By Fahim</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --card-bg: #111111;
+            --border-color: #333333;
+            --muted-text: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Watermark Background */
+        .watermark-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(6, 1fr);
+            gap: 20px;
+            opacity: 0.04;
+            overflow: hidden;
+        }
+
+        .watermark-text {
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            transform: rotate(-30deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 5px;
+            user-select: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 900px;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--text-color);
+            color: var(--bg-color);
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--muted-text);
+            font-size: 1rem;
+        }
+
+        /* Live Counter Grid */
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .time-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 25px 15px;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .time-box::after {
+            content: "FAHIM";
+            position: absolute;
+            bottom: 4px;
+            right: 6px;
+            font-size: 0.6rem;
+            color: rgba(255, 255, 255, 0.15);
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .label {
+            font-size: 0.85rem;
+            color: var(--muted-text);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .total-days-banner {
+            background: var(--text-color);
+            color: var(--bg-color);
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 50px;
+            border-radius: 4px;
+        }
+
+        /* Roast / Gali Section */
+        .roast-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px 20px;
+            border-radius: 4px;
+            margin-bottom: 40px;
+        }
+
+        .roast-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #roast-display {
+            font-size: 1.3rem;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            margin-bottom: 20px;
+            padding: 0 15px;
+        }
+
+        button {
+            background: var(--text-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            border-radius: 2px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .roast-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .roast-card {
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            font-size: 0.95rem;
+            color: var(--muted-text);
+            position: relative;
+        }
+
+        .roast-card span {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.2);
+            text-align: right;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 25px;
+            width: 100%;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--muted-text);
+        }
+
+        footer strong {
+            color: var(--text-color);
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .number { font-size: 2rem; }
+            .watermark-bg { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Watermarks -->
+    <div class="watermark-bg" id="watermark-bg"></div>
+
+    <div class="container">
+        <header>
+            <div class="badge">Made by Fahim</div>
+            <h1>Rakib Bhai in Italy 🇮🇹</h1>
+            <p class="subtitle">ইতালি যাওয়ার তারিখ: ০২ ডিসেম্বর ২০২৩ (12/02/2023 - MM/DD/YYYY)</p>
+        </header>
+
+        <div class="counter-grid">
+            <div class="time-box">
+                <div class="number" id="years">0</div>
+                <div class="label">বছর (Years)</div>
+            </div>
+            <div class="time-box">
+                <div class="number" id="months">0</div>
+                <div class="label">মাস (Months)</div>
+            </div>
+            <div class="time-box">
+                <div class="number" id="days">0</div>
+                <div class="label">দিন (Days)</div>
+            </div>
+            <div class="time-box">
+                <div class="number" id="hours">0</div>
+                <div class="label">ঘণ্টা (Hours)</div>
+            </div>
+            <div class="time-box">
+                <div class="number" id="minutes">0</div>
+                <div class="label">মিনিট (Min)</div>
+            </div>
+            <div class="time-box">
+                <div class="number" id="seconds">0</div>
+                <div class="label">সেকেন্ড (Sec)</div>
+            </div>
+        </div>
+
+        <div class="total-days-banner" id="total-days">
+            মোট সময় গণনা হচ্ছে...
+        </div>
+
+        <section class="roast-section">
+            <h2>ইতালির গালি ও রোস্ট জেনারেটর</h2>
+            <div id="roast-display">"বাটনে ক্লিক করে রাকিব ভাইয়ের জন্য স্পেশাল রোস্ট দেখুন!"</div>
+            <button onclick="generateRoast()">নতুন গালি / রোস্ট দেখান</button>
+
+            <div class="roast-list" id="roast-list"></div>
+        </section>
+    </div>
+
+    <footer>
+        © <span id="current-year"></span> | All Rights Reserved | Watermark: <strong>FAHIM</strong>
+    </footer>
+
+    <script>
+        // Start Date: December 2, 2023
+        const startDate = new Date("2023-12-02T00:00:00");
+
+        const roasts = [
+            "ইতালি গিয়া তো পিজ্জা-পাস্তা খাইয়া গোল আলু হইয়া গেসো, দেশে কবে আসবা?",
+            "ইউরো কামাইতে গিয়া এখন বাংলা ভুইলা খালি 'চাও চাও' করো নাকি?",
+            "ফোনের ওপাশ থেকে তো খালি ঠান্ডার দোহাই দাও, জ্যাকেট পইরা ইউরো গোনো!",
+            "ইতালির ভিসা পাইয়া ভাব ধরো, কিন্তু ফাহিমের কাছে তো সেই আগের মতোই!",
+            "ইউরো তো কামাইলা, এখন ফাহিমের জন্য একটা আইফোন পাঠাইতে সমস্যা কই?",
+            "ইতালি গিয়া ভাবতেসো হিরো হইয়া গেসো, আসল হিরো তো দেশে বইসা ওয়েবসাইট বানায়!",
+            "রাস্তাঘাটে খালি ইতালিয়ান গার্লফ্রেন্ড খুঁজো নাকি কাজকর্মও করো?",
+            "ভেনিস আর রোমের ছবি তো ভালোই দাও, পকেটের অবস্থা কী ভাই?"
+        ];
+
+        // Fill Background Watermarks
+        const watermarkBg = document.getElementById("watermark-bg");
+        for (let i = 0; i < 24; i++) {
+            const div = document.createElement("div");
+            div.className = "watermark-text";
+            div.textContent = "FAHIM";
+            watermarkBg.appendChild(div);
+        }
+
+        // Fill Roast Grid
+        const roastList = document.getElementById("roast-list");
+        roasts.forEach(text => {
+            const card = document.createElement("div");
+            card.className = "roast-card";
+            card.innerHTML = `"${text}" <span>— FAHIM</span>`;
+            roastList.appendChild(card);
+        });
+
+        function generateRoast() {
+            const display = document.getElementById("roast-display");
+            const randomIndex = Math.floor(Math.random() * roasts.length);
+            display.textContent = `"${roasts[randomIndex]}"`;
+        }
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            if (diff < 0) return;
+
+            const totalSeconds = Math.floor(diff / 1000);
+            const totalMinutes = Math.floor(totalSeconds / 60);
+            const totalHours = Math.floor(totalMinutes / 60);
+            const totalDays = Math.floor(totalHours / 24);
+
+            let years = now.getFullYear() - startDate.getFullYear();
+            let months = now.getMonth() - startDate.getMonth();
+            let days = now.getDate() - startDate.getDate();
+
+            if (days < 0) {
+                months--;
+                const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            const hours = now.getHours() - startDate.getHours();
+            const minutes = now.getMinutes() - startDate.getMinutes();
+            const seconds = now.getSeconds() - startDate.getSeconds();
+
+            document.getElementById("years").textContent = years;
+            document.getElementById("months").textContent = months;
+            document.getElementById("days").textContent = days;
+            document.getElementById("hours").textContent = (hours + 24) % 24;
+            document.getElementById("minutes").textContent = (minutes + 60) % 60;
+            document.getElementById("seconds").textContent = (seconds + 60) % 60;
+
+            document.getElementById("total-days").textContent = 
+                `মোট ইতালিতে কাটানো দিন: ${totalDays.toLocaleString()} দিন!`;
+        }
+
+        document.getElementById("current-year").textContent = new Date().getFullYear();
+        updateCounter();
+        setInterval(updateCounter, 1000);
+    </script>
+</body>
+</html>
